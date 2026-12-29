@@ -1,0 +1,29 @@
+{
+  "name": "iabnormal-pdf-tools",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "vite build && vite build --ssr src/pages.ts --outDir dist-ssr && node scripts/prerender.mjs",
+    "test": "vitest run",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@cantoo/pdf-lib": "^2.11.1",
+    "@fontsource-variable/space-grotesk": "^6.0.1",
+    "docx": "^9.22.0",
+    "dompurify": "^3.5.2",
+    "fflate": "^0.8.4",
+    "mammoth": "^1.13.1",
+    "marked": "^18.4.4",
+    "pdfjs-dist": "^6.5.438",
+    "pptxgenjs": "^4.0.1",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
