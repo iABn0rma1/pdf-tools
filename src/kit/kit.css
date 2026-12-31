@@ -166,3 +166,8 @@ progress { width: 100%; height: .7rem; accent-color: var(--blue); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 @view-transition { navigation: auto; }
+
+/* Coffee and cupcake icons beside the support links */
+.ic { width: 1.2em; height: 1.2em; flex: none; vertical-align: -.22em; }
+a:has(> .ic) { white-space: nowrap; }
+a:not(.btn) > .ic { margin-right: .45em; }

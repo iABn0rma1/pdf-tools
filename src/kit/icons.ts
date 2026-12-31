@@ -1,0 +1,3 @@
+// Coffee: Lucide (ISC). Cupcake: drawn to match
+export const coffeeIcon = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4ZM6 2v2M10 2v2M14 2v2"/></svg>'
+export const cupcakeIcon = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="3" r="1.25"/><path d="M5.6 13.5a3.2 3.2 0 0 1 .6-6.1 5.9 4.6 0 0 1 11.6 0 3.2 3.2 0 0 1 .6 6.1Z"/><path d="m6.5 13.5 1.3 8h8.4l1.3-8M10.3 13.5l.4 8M13.7 13.5l-.4 8"/></svg>'

@@ -25,4 +25,4 @@ npm run build    # writes one HTML page per tool into dist/, to be served under 
 - [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache-2.0) reads scans. Its language data comes from jsDelivr the first time
 - [docx](https://github.com/dolanmiu/docx), [mammoth](https://github.com/mwilliamson/mammoth.js), [PptxGenJS](https://github.com/gitbrent/PptxGenJS), [marked](https://github.com/markedjs/marked), [DOMPurify](https://github.com/cure53/DOMPurify) and [fflate](https://github.com/101arrowz/fflate) convert and pack files
 
-If these saved you time, you can [buy me a coffee](https://buymeacoffee.com/iabnormal). MIT licensed.
+If these saved you time, you can [buy me a coffee](https://ko-fi.com/iabnormal). MIT licensed.

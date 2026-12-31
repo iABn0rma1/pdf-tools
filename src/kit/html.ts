@@ -1,19 +1,20 @@
 import type { Info, Site } from './types'
 
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-const HOME = 'https://iabnormal.com/', COFFEE = 'https://buymeacoffee.com/iabnormal', KOFI = 'https://ko-fi.com/iabnormal'
+import { coffeeIcon, cupcakeIcon } from './icons'
+const HOME = 'https://iabnormal.com/', COFFEE = 'https://ko-fi.com/iabnormal', CUPCAKE = 'https://buymeacoffee.com/iabnormal'
 const plural = (s: Site, i: Info) => `Drop ${i.many ? i.kind : i.kind.replace(/^(an?) /, '$1 ')} here`
 
 const header = (site: Site) => `<a class="skip" href="#main">Skip to the tool</a>
 <header class="top"><div class="wrap">
 <p class="brand"><a href="${HOME}" class="mark">i<b>AB</b>normal</a><a href="${site.base}">${esc(site.name)}</a></p>
-<nav aria-label="Main"><a href="${site.base}">All tools</a><a href="${site.other.href}">${esc(site.other.label)}</a><a class="wide" href="${COFFEE}">Buy me a coffee</a></nav>
+<nav aria-label="Main"><a href="${site.base}">All tools</a><a href="${site.other.href}">${esc(site.other.label)}</a><a class="wide" href="${COFFEE}">${coffeeIcon}Buy me a coffee</a></nav>
 </div></header>`
 
 const footer = (site: Site) => `<footer class="foot"><div class="wrap">
 <div><p class="mark">i<b>AB</b>normal</p><p>Different ideas. One abnormal mind.</p></div>
 ${site.groups.map((g) => `<div><h2>${esc(g)}</h2><ul>${site.tools.filter((t) => t.group === g).map((t) => `<li><a href="${site.base}/${t.slug}">${esc(t.name)}</a></li>`).join('')}</ul></div>`).join('')}
-<div><h2>iABnormal</h2><ul><li><a href="${HOME}">Home</a></li><li><a href="${HOME}about">About</a></li><li><a href="${HOME}contact">Report a problem</a></li><li><a href="/">All free tools</a></li><li><a href="${site.other.href}">${esc(site.other.label)}</a></li><li><a href="${COFFEE}">Buy me a coffee</a></li><li><a href="${KOFI}">Support me on Ko-fi</a></li></ul></div>
+<div><h2>iABnormal</h2><ul><li><a href="${HOME}">Home</a></li><li><a href="${HOME}about">About</a></li><li><a href="${HOME}contact">Report a problem</a></li><li><a href="/">All free tools</a></li><li><a href="${site.other.href}">${esc(site.other.label)}</a></li><li><a href="${COFFEE}">${coffeeIcon}Buy me a coffee</a></li><li><a href="${CUPCAKE}">${cupcakeIcon}Buy me a cupcake</a></li></ul></div>
 </div></footer>`
 
 const faqs = (list: [string, string][]) => list.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')

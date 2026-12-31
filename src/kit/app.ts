@@ -2,9 +2,10 @@ import './kit.css'
 import { Friendly, type Field, type Info, type Options, type Output, type Site, type Stage, type Tool } from './types'
 import { drag, el, pause, save, size } from './dom'
 import { give, take } from './handoff'
+import { coffeeIcon } from './icons'
 
 const matches = (file: File, accept: string) => accept.split(',').some((a) => { a = a.trim().toLowerCase(); return a.startsWith('.') ? file.name.toLowerCase().endsWith(a) : a.endsWith('/*') ? file.type.startsWith(a.slice(0, -1)) : file.type === a })
-const COFFEE = 'https://buymeacoffee.com/iabnormal'
+const COFFEE = 'https://ko-fi.com/iabnormal'
 
 function dropzone(host: HTMLElement, got: (f: File[]) => void) {
   const input = host.querySelector('input')!
@@ -141,7 +142,7 @@ export function startTool(site: Site, info: Info, load: () => Promise<Tool>, thu
       }
       thanks.hidden = false
     }
-    const thanks = el('div.thanks', { hidden: true }, el('span', {}, 'Saved. These tools are free and have no ads. If this one helped, you can buy me a coffee.'), el('a.btn.line.small', { href: COFFEE, target: '_blank', rel: 'noopener' }, 'Buy me a coffee'))
+    const thanks = el('div.thanks', { hidden: true }, el('span', {}, 'Saved. These tools are free and have no ads. If this one helped, you can buy me a coffee.'), el('a.btn.line.small', { href: COFFEE, target: '_blank', rel: 'noopener', innerHTML: coffeeIcon + 'Buy me a coffee' }))
     const outs = results.map((r) => new File([r.blob], r.name, { type: r.blob.type }))
     const next = [...(info.next ?? []), ...site.tools.map((t) => t.slug)].map((s) => site.tools.find((t) => t.slug === s)!).filter((t, i, a) => t && t.slug !== info.slug && a.indexOf(t) === i && outs.every((f) => matches(f, t.accept)) && (t.many || outs.length === 1)).slice(0, 4)
     const h = el('h2', { tabIndex: -1 }, results.length > 1 ? `${results.length} files are ready` : 'Your file is ready')
